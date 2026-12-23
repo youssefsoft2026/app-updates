@@ -1,0 +1,53 @@
+name: Update iptv.m3u
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 1'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build curated Arabic playlist from iptv-org
+        run: |
+          python3 - <<'PY'
+          import urllib.request, re
+          sources=[('مصر','https://iptv-org.github.io/iptv/countries/eg.m3u'),('عربي','https://iptv-org.github.io/iptv/languages/ara.m3u')]
+          cats=[('رياضة',['sport','sports','رياض','alkass','الكاس','ssc','ontime sports','أون تايم']),('أطفال',['kids','children','أطفال','spacetoon','mbc 3','mbc3','jeem','baraem','toyor','karameesh','cartoon','cn arabia']),('ديني',['quran','قرآن','sunnah','سنة','iqraa','اقرأ','resalah','رسالة','aghapy','أغابي','ctv','zad','makkah','مكة','madinah','المدينة','islam','إسلام','nour','نور']),('موسيقى',['music','موسيقى','rotana clip','nogoum','نجوم','mazzika','مززيكا','aghani','أغاني','wanasah','وناسة']),('أفلام',['cinema','سينما','movie','movies','film','أفلام','hollywood','mbc 2','mbc2','mbc action','mix hollywood','fox movies']),('مسلسلات',['drama','دراما','series','مسلسل','mbc drama','cbc drama','al nahar drama','rotana drama']),('أخبار',['news','أخبار','jazeera','جزيرة','arabiya','العربية','hadath','حدث','sky','bbc','france','dw ','euronews','al ghad','الغد','sharq','شرق','asharq','alhurra','حرة','extra news','ekhbariya','إخبارية','alaraby','العربي','cbc extra','cnbc','bloomberg','rt arabic','روسيا'])]
+          seen=set(); out=['#EXTM3U','#EXTINF:-1 tvg-id="TestLive" group-title="اختبار",Test Live','https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8']
+          seen.add(out[-1])
+          for label,src in sources:
+              text=urllib.request.urlopen(src,timeout=60).read().decode('utf-8','ignore')
+              pending=None
+              for line in text.splitlines():
+                  line=line.strip()
+                  if line.startswith('#EXTINF'):
+                      pending=line
+                  elif pending and line and not line.startswith('#'):
+                      url=line; ext=pending; pending=None
+                      if not url.startswith('https://') or url in seen: continue
+                      seen.add(url)
+                      name=ext.rsplit(',',1)[-1].strip() or 'قناة عربية'
+                      tid=(re.search(r'tvg-id="([^"]*)"',ext) or [None,''])[1]
+                      logo=(re.search(r'tvg-logo="([^"]*)"',ext) or [None,''])[1]
+                      hay=(name+' '+tid).lower()
+                      cat=next((g for g,ks in cats if any(k in hay for k in ks)),'عربي عام')
+                      group=('مصر - '+cat) if label=='مصر' else cat
+                      out.append(f'#EXTINF:-1 tvg-id="{tid}" tvg-logo="{logo}" group-title="{group}",{name}')
+                      out.append(url)
+                      if len(out)>=602: break
+              if len(out)>=602: break
+          count=(len(out)-1)//2
+          print('channels',count)
+          assert count>=100, count
+          open('iptv.m3u','w',encoding='utf-8').write('\n'.join(out)+'\n')
+          PY
+      - name: Commit playlist
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add iptv.m3u
+          git diff --cached --quiet || git commit -m 'Expand iptv.m3u with curated Arabic channels'
+          git push
