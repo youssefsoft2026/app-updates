@@ -18,123 +18,193 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Refresh stream links only (preserve curated Arabic playlist)
+      - name: Refresh Arabic links, preserve curated Arabic first, rebuild foreign section
         run: |
           python3 - <<'PY'
           import re, urllib.request
           from collections import defaultdict
 
-          # Upstream sources are used ONLY as a lookup for fresh stream URLs.
-          # The committed iptv.m3u is the curated template: its channel order,
-          # Arabic names, group-title values, logos and every #EXTINF line are
-          # preserved exactly. No channels are added, renamed or re-categorised,
-          # and Test Live is never re-added.
-          SOURCES = [
-              'https://iptv-org.github.io/iptv/countries/eg.m3u',
-              'https://iptv-org.github.io/iptv/languages/ara.m3u',
+          BASE = 'https://iptv-org.github.io/iptv'
+          FOREIGN = [
+              ('أوروبي', 32, ['nl','be','ch','at','pl','gr','ie','se','no','dk','fi','cz','hu','ro']),
+              ('أمريكي', 38, ['us']),
+              ('بريطاني', 28, ['gb']),
+              ('ألماني', 28, ['de']),
+              ('فرنساوي', 28, ['fr']),
+              ('إيطالي', 24, ['it']),
+              ('إسباني', 24, ['es']),
+              ('برتغالي', 16, ['pt']),
+              ('تركي', 24, ['tr']),
           ]
+          FOREIGN_GROUPS = {g for g, _, _ in FOREIGN}
+          # Adult/NSFW excluded entirely: by source category, name, and URL.
+          BLOCKED = re.compile(r'(?i)(?<![a-z])(xxx|nsfw|adult|porn\w*|erotic\w*|playboy|hustler|brazzers|penthouse|redlight|babes?\s?tv|18\+)(?![a-z])')
+          ALLOWED = {'general','news','movies','entertainment','sports','music','kids','documentary','series','animation','comedy','culture','education','family','lifestyle','travel','science','business','weather','outdoor','cooking','classic','relax','auto','religious','undefined',''}
+          RANK = {c: i for i, c in enumerate(['general','news','movies','entertainment','sports','music','kids','documentary','series','animation','comedy','family','culture','education','science','business','lifestyle','travel','cooking','classic','weather','outdoor','auto','relax','religious','undefined',''])}
 
-          def attr(extinf, name):
-              m = re.search(name + r'="([^"]*)"', extinf)
-              return m.group(1).strip() if m else ''
+          def fetch(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return r.read().decode('utf-8', 'replace')
 
-          def disp_name(extinf):
-              return extinf.rsplit(',', 1)[-1].strip()
-
-          def norm(s):
-              s = re.sub(r'\([^)]*\)', ' ', s.lower())
-              return re.sub(r'[^0-9a-z\u0600-\u06ff]+', '', s)
-
-          def is_test_live(extinf):
-              return 'testlive' in norm(attr(extinf, 'tvg-id') + ' ' + disp_name(extinf))
-
-          by_id = {}
-          by_base = defaultdict(set)
-          by_name = defaultdict(set)
-
-          for src in SOURCES:
-              req = urllib.request.Request(src, headers={'User-Agent': 'Mozilla/5.0'})
-              text = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'ignore')
-              pending = None
+          def parse(text):
+              header, entries, cur = '#EXTM3U', [], None
               for raw in text.splitlines():
                   line = raw.strip()
-                  if line.startswith('#EXTINF'):
-                      pending = line
-                  elif pending and line and not line.startswith('#'):
-                      ext, url, pending = pending, line, None
-                      if not url.startswith(('http://', 'https://')) or is_test_live(ext):
-                          continue
-                      tid = attr(ext, 'tvg-id').lower()
-                      if tid:
-                          old = by_id.get(tid)
-                          if old is None or (url.startswith('https://') and not old.startswith('https://')):
-                              by_id[tid] = url
-                          by_base[tid.split('@')[0]].add(url)
-                      n = norm(disp_name(ext))
-                      if n:
-                          by_name[n].add(url)
+                  if not line:
+                      continue
+                  if line.startswith('#EXTM3U'):
+                      header = line
+                  elif line.startswith('#EXTINF'):
+                      cur = {'extinf': line, 'opts': [], 'url': ''}
+                      entries.append(cur)
+                  elif line.startswith('#'):
+                      if cur is not None and not cur['url']:
+                          cur['opts'].append(line)
+                  elif cur is not None and not cur['url']:
+                      cur['url'] = line
+              return header, [e for e in entries if e['url']]
 
-          if not by_id:
-              raise SystemExit('No upstream channels fetched; keeping iptv.m3u unchanged.')
+          def attr(extinf, name):
+              m = re.search(rf'{re.escape(name)}="([^"]*)"', extinf)
+              return m.group(1).strip() if m else ''
+
+          def ch_name(extinf):
+              return extinf.rsplit(',', 1)[-1].strip() if ',' in extinf else extinf.strip()
+
+          def norm(name):
+              n = re.sub(r'(?i)\[[^\]]*\]|\((?:\d{3,4}p|4k|hd|sd|fhd|uhd)\)', '', name)
+              return re.sub(r'[^a-z0-9\u0600-\u06ff]+', '', n.lower())
+
+          def blocked(e):
+              return bool(BLOCKED.search(attr(e['extinf'],'group-title')) or BLOCKED.search(ch_name(e['extinf'])) or BLOCKED.search(e['url']))
 
           with open('iptv.m3u', encoding='utf-8') as f:
-              lines = f.read().splitlines()
+              header, existing = parse(f.read())
+          curated = [e for e in existing if attr(e['extinf'],'group-title') not in FOREIGN_GROUPS]
+          old_foreign = defaultdict(list)
+          for e in existing:
+              g = attr(e['extinf'],'group-title')
+              if g in FOREIGN_GROUPS and not blocked(e):
+                  old_foreign[g].append(e)
+          print(f'curated (Arabic, preserved first): {len(curated)}')
+          assert len(curated) >= 290, f'curated section shrank: {len(curated)}'
 
-          out, pending, skip = [], None, False
-          total = updated = kept = removed_test = 0
-          for line in lines:
-              stripped = line.strip()
-              if stripped.startswith('#EXTINF'):
-                  if is_test_live(stripped):
-                      pending, skip = None, True
-                      removed_test += 1
-                      continue
-                  pending, skip = stripped, False
-                  total += 1
-                  out.append(line)
-              elif skip:
-                  if stripped and not stripped.startswith('#'):
-                      skip = False
+          by_id, by_name = {}, defaultdict(list)
+          for src in (f'{BASE}/countries/eg.m3u', f'{BASE}/languages/ara.m3u'):
+              try:
+                  _, fresh = parse(fetch(src))
+              except Exception as ex:
+                  print(f'WARN fetch failed {src}: {ex}')
                   continue
-              elif pending and stripped and not stripped.startswith('#'):
-                  tid = attr(pending, 'tvg-id').lower()
-                  fresh = by_id.get(tid)
-                  if not fresh and tid:
-                      cands = by_base.get(tid.split('@')[0], set())
-                      if len(cands) == 1:
-                          fresh = next(iter(cands))
-                  if not fresh:
-                      cands = by_name.get(norm(disp_name(pending)), set())
-                      if len(cands) == 1:
-                          fresh = next(iter(cands))
-                  if fresh and fresh != stripped:
-                      out.append(fresh)
-                      updated += 1
-                  else:
-                      out.append(line)
-                      kept += 1
-                  pending = None
-              else:
-                  out.append(line)
+              for e in fresh:
+                  if blocked(e):
+                      continue
+                  tid = attr(e['extinf'],'tvg-id').lower()
+                  if tid and (tid not in by_id or (e['url'].startswith('https://') and not by_id[tid].startswith('https://'))):
+                      by_id[tid] = e['url']
+                  by_name[norm(ch_name(e['extinf']))].append(e['url'])
+          updated = 0
+          for e in curated:
+              new = by_id.get(attr(e['extinf'],'tvg-id').lower())
+              if not new:
+                  cands = by_name.get(norm(ch_name(e['extinf'])), [])
+                  if len(set(cands)) == 1:
+                      new = cands[0]
+              if new and new != e['url']:
+                  e['url'] = new
+                  updated += 1
+          print(f'curated URLs refreshed: {updated}')
 
-          result = '\n'.join(out).rstrip() + '\n'
-          count = result.count('#EXTINF')
-          assert count == total, (count, total)
-          assert count >= 200, f'Curated playlist unexpectedly small: {count}'
-          assert 'testlive' not in norm(result), 'Test Live must not be re-added'
+          seen_urls = {e['url'].strip().lower() for e in curated}
+          seen_ids = {attr(e['extinf'],'tvg-id').lower() for e in curated if attr(e['extinf'],'tvg-id')}
+          seen_names = {norm(ch_name(e['extinf'])) for e in curated}
+
+          def take(e, group, out):
+              uk, tid, nk = e['url'].strip().lower(), attr(e['extinf'],'tvg-id').lower(), norm(ch_name(e['extinf']))
+              if blocked(e) or uk in seen_urls or (tid and tid in seen_ids) or (nk and nk in seen_names):
+                  return False
+              extinf = e['extinf']
+              if 'group-title="' in extinf:
+                  extinf = re.sub(r'group-title="[^"]*"', f'group-title="{group}"', extinf, count=1)
+              else:
+                  extinf = extinf.replace(',', f' group-title="{group}",', 1)
+              out.append({'extinf': extinf, 'opts': list(e['opts']), 'url': e['url']})
+              seen_urls.add(uk)
+              if tid: seen_ids.add(tid)
+              if nk: seen_names.add(nk)
+              return True
+
+          def score(e):
+              name, cat = ch_name(e['extinf']), attr(e['extinf'],'group-title').lower()
+              s = 200 - RANK.get(cat, 40) * 5
+              if e['url'].startswith('https://'): s += 1000
+              if attr(e['extinf'],'tvg-logo'): s += 50
+              if '1080p' in name or '4K' in name: s += 20
+              elif '720p' in name: s += 10
+              if 'geo-blocked' in name.lower(): s -= 300
+              if 'not 24/7' in name.lower(): s -= 150
+              return s
+
+          foreign = []
+          for group, quota, codes in FOREIGN:
+              per_country = []
+              for code in codes:
+                  url = f'{BASE}/countries/{code}.m3u'
+                  try:
+                      _, entries = parse(fetch(url))
+                  except Exception as ex:
+                      print(f'WARN fetch failed {url}: {ex}')
+                      continue
+                  entries = [e for e in entries if not blocked(e) and attr(e['extinf'],'group-title').lower() in ALLOWED and e['url'].startswith(('https://','http://'))]
+                  entries.sort(key=lambda e: (-score(e), ch_name(e['extinf']).lower()))
+                  per_country.append(entries)
+                  print(f'{group} <- {code}: {len(entries)} candidates')
+              picked = []
+              for https_only in (True, False):
+                  guard = 0
+                  while len(picked) < quota and any(per_country) and guard < 5000:
+                      guard += 1
+                      progressed = False
+                      for c in per_country:
+                          if len(picked) >= quota: break
+                          while c and blocked(c[0]): c.pop(0)
+                          if c and (not https_only or c[0]['url'].startswith('https://')):
+                              progressed = True
+                              take(c.pop(0), group, picked)
+                      if not progressed: break
+              if len(picked) < max(10, quota // 2) and len(old_foreign.get(group, [])) > len(picked):
+                  print(f'WARN {group}: keeping previous entries as fallback')
+                  for e in picked:
+                      seen_urls.discard(e['url'].strip().lower())
+                      seen_ids.discard(attr(e['extinf'],'tvg-id').lower())
+                      seen_names.discard(norm(ch_name(e['extinf'])))
+                  picked = []
+                  for e in old_foreign[group]:
+                      take(e, group, picked)
+              print(f"{group}: {len(picked)} channels ({sum(1 for e in picked if e['url'].startswith('https://'))} https)")
+              assert len(picked) >= 10, f'foreign group too small: {group}={len(picked)}'
+              foreign.extend(picked)
+
+          print(f'foreign total: {len(foreign)}')
+          assert len(foreign) >= 200, f'foreign section too small: {len(foreign)}'
+          assert not any(blocked(e) for e in foreign), 'blocked/adult channel slipped in'
+          out = [header]
+          for e in curated + foreign:
+              out.append(e['extinf']); out.extend(e['opts']); out.append(e['url'])
           with open('iptv.m3u', 'w', encoding='utf-8', newline='\n') as f:
-              f.write(result)
-          print(f'channels={count} links_updated={updated} links_kept={kept} test_live_removed={removed_test}')
+              f.write('\n'.join(out) + '\n')
+          print(f'TOTAL channels written: {len(curated)+len(foreign)} (curated {len(curated)} first + foreign {len(foreign)})')
           PY
 
-      - name: Commit if links changed
+      - name: Commit if changed
         run: |
-          if git diff --quiet -- iptv.m3u; then
-            echo 'No link changes; nothing to commit.'
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add iptv.m3u
-          git commit -m 'Refresh IPTV stream links (preserve curated Arabic names/groups)'
-          git push
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Update iptv.m3u: refresh Arabic links, rebuild foreign channels [skip ci]"
+            git push
+          fi
