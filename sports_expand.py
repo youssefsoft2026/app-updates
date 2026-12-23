@@ -77,3 +77,28 @@ with open('iptv.m3u','w',encoding='utf-8') as f:
         f.write(e['extinf']+'\n')
         for o in e['opts']: f.write(o+'\n')
         f.write(e['url']+'\n')
+
+# Arabic rename pass for group رياضة (from tvg-id, incl. Alkass numbers)
+entries=parse(open('iptv.m3u',encoding='utf-8').read())
+WN={'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,'nine':9,'ten':10}
+for e in entries:
+    if attr(e,'group-title')!='رياضة' or not attr(e,'tvg-id'): continue
+    tid=attr(e,'tvg-id');base=re.split(r'[.@]',tid)[0];low=base.lower()
+    if 'alkass' in low:
+        nn='الكأس'+(' شوف' if 'shoof' in low else '')
+        w=re.search(r'(one|two|three|four|five|six|seven|eight|nine|ten)',low);d=re.search(r'(\d+)$',base)
+        if w: nn+=' '+str(WN[w.group(1)])
+        elif d: nn+=' '+d.group(1)
+    elif 'ktv' in low: nn='الكويت الرياضية'+((' '+re.search(r'(\d+)$',base).group(1)) if re.search(r'(\d+)$',base) else '')
+    else:
+        spaced=re.sub(r'(?<=[a-z])(?=[A-Z])',' ',base)
+        nn=ar_name({'extinf':'#EXTINF:-1 tvg-id="'+tid+'",'+spaced})
+    if nn and re.search(r'[\u0600-\u06FF]',nn):
+        e['extinf']=e['extinf'].split(',',1)[0]+','+nn
+with open('iptv.m3u','w',encoding='utf-8') as f:
+    f.write('#EXTM3U\n')
+    for e in entries:
+        f.write(e['extinf']+'\n')
+        for o in e['opts']: f.write(o+'\n')
+        f.write(e['url']+'\n')
+print('renamed sports_group',sum(1 for e in entries if 'رياضة' in attr(e,'group-title')),'total',len(entries))
