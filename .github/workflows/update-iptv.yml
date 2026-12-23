@@ -1,53 +1,140 @@
 name: Update iptv.m3u
+
 on:
   workflow_dispatch:
   schedule:
     - cron: '0 3 * * 1'
+
 permissions:
   contents: write
+
+concurrency:
+  group: update-iptv
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build curated Arabic playlist from iptv-org
+
+      - name: Refresh stream links only (preserve curated Arabic playlist)
         run: |
           python3 - <<'PY'
-          import urllib.request, re
-          sources=[('مصر','https://iptv-org.github.io/iptv/countries/eg.m3u'),('عربي','https://iptv-org.github.io/iptv/languages/ara.m3u')]
-          cats=[('رياضة',['sport','sports','رياض','alkass','الكاس','ssc','ontime sports','أون تايم']),('أطفال',['kids','children','أطفال','spacetoon','mbc 3','mbc3','jeem','baraem','toyor','karameesh','cartoon','cn arabia']),('ديني',['quran','قرآن','sunnah','سنة','iqraa','اقرأ','resalah','رسالة','aghapy','أغابي','ctv','zad','makkah','مكة','madinah','المدينة','islam','إسلام','nour','نور']),('موسيقى',['music','موسيقى','rotana clip','nogoum','نجوم','mazzika','مززيكا','aghani','أغاني','wanasah','وناسة']),('أفلام',['cinema','سينما','movie','movies','film','أفلام','hollywood','mbc 2','mbc2','mbc action','mix hollywood','fox movies']),('مسلسلات',['drama','دراما','series','مسلسل','mbc drama','cbc drama','al nahar drama','rotana drama']),('أخبار',['news','أخبار','jazeera','جزيرة','arabiya','العربية','hadath','حدث','sky','bbc','france','dw ','euronews','al ghad','الغد','sharq','شرق','asharq','alhurra','حرة','extra news','ekhbariya','إخبارية','alaraby','العربي','cbc extra','cnbc','bloomberg','rt arabic','روسيا'])]
-          seen=set(); out=['#EXTM3U','#EXTINF:-1 tvg-id="TestLive" group-title="اختبار",Test Live','https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8']
-          seen.add(out[-1])
-          for label,src in sources:
-              text=urllib.request.urlopen(src,timeout=60).read().decode('utf-8','ignore')
-              pending=None
-              for line in text.splitlines():
-                  line=line.strip()
+          import re, urllib.request
+          from collections import defaultdict
+
+          # Upstream sources are used ONLY as a lookup for fresh stream URLs.
+          # The committed iptv.m3u is the curated template: its channel order,
+          # Arabic names, group-title values, logos and every #EXTINF line are
+          # preserved exactly. No channels are added, renamed or re-categorised,
+          # and Test Live is never re-added.
+          SOURCES = [
+              'https://iptv-org.github.io/iptv/countries/eg.m3u',
+              'https://iptv-org.github.io/iptv/languages/ara.m3u',
+          ]
+
+          def attr(extinf, name):
+              m = re.search(name + r'="([^"]*)"', extinf)
+              return m.group(1).strip() if m else ''
+
+          def disp_name(extinf):
+              return extinf.rsplit(',', 1)[-1].strip()
+
+          def norm(s):
+              s = re.sub(r'\([^)]*\)', ' ', s.lower())
+              return re.sub(r'[^0-9a-z\u0600-\u06ff]+', '', s)
+
+          def is_test_live(extinf):
+              return 'testlive' in norm(attr(extinf, 'tvg-id') + ' ' + disp_name(extinf))
+
+          by_id = {}
+          by_base = defaultdict(set)
+          by_name = defaultdict(set)
+
+          for src in SOURCES:
+              req = urllib.request.Request(src, headers={'User-Agent': 'Mozilla/5.0'})
+              text = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'ignore')
+              pending = None
+              for raw in text.splitlines():
+                  line = raw.strip()
                   if line.startswith('#EXTINF'):
-                      pending=line
+                      pending = line
                   elif pending and line and not line.startswith('#'):
-                      url=line; ext=pending; pending=None
-                      if not url.startswith('https://') or url in seen: continue
-                      seen.add(url)
-                      name=ext.rsplit(',',1)[-1].strip() or 'قناة عربية'
-                      tid=(re.search(r'tvg-id="([^"]*)"',ext) or [None,''])[1]
-                      logo=(re.search(r'tvg-logo="([^"]*)"',ext) or [None,''])[1]
-                      hay=(name+' '+tid).lower()
-                      cat=next((g for g,ks in cats if any(k in hay for k in ks)),'عربي عام')
-                      group=('مصر - '+cat) if label=='مصر' else cat
-                      out.append(f'#EXTINF:-1 tvg-id="{tid}" tvg-logo="{logo}" group-title="{group}",{name}')
-                      out.append(url)
-                      if len(out)>=602: break
-              if len(out)>=602: break
-          count=(len(out)-1)//2
-          print('channels',count)
-          assert count>=100, count
-          open('iptv.m3u','w',encoding='utf-8').write('\n'.join(out)+'\n')
+                      ext, url, pending = pending, line, None
+                      if not url.startswith(('http://', 'https://')) or is_test_live(ext):
+                          continue
+                      tid = attr(ext, 'tvg-id').lower()
+                      if tid:
+                          old = by_id.get(tid)
+                          if old is None or (url.startswith('https://') and not old.startswith('https://')):
+                              by_id[tid] = url
+                          by_base[tid.split('@')[0]].add(url)
+                      n = norm(disp_name(ext))
+                      if n:
+                          by_name[n].add(url)
+
+          if not by_id:
+              raise SystemExit('No upstream channels fetched; keeping iptv.m3u unchanged.')
+
+          with open('iptv.m3u', encoding='utf-8') as f:
+              lines = f.read().splitlines()
+
+          out, pending, skip = [], None, False
+          total = updated = kept = removed_test = 0
+          for line in lines:
+              stripped = line.strip()
+              if stripped.startswith('#EXTINF'):
+                  if is_test_live(stripped):
+                      pending, skip = None, True
+                      removed_test += 1
+                      continue
+                  pending, skip = stripped, False
+                  total += 1
+                  out.append(line)
+              elif skip:
+                  if stripped and not stripped.startswith('#'):
+                      skip = False
+                  continue
+              elif pending and stripped and not stripped.startswith('#'):
+                  tid = attr(pending, 'tvg-id').lower()
+                  fresh = by_id.get(tid)
+                  if not fresh and tid:
+                      cands = by_base.get(tid.split('@')[0], set())
+                      if len(cands) == 1:
+                          fresh = next(iter(cands))
+                  if not fresh:
+                      cands = by_name.get(norm(disp_name(pending)), set())
+                      if len(cands) == 1:
+                          fresh = next(iter(cands))
+                  if fresh and fresh != stripped:
+                      out.append(fresh)
+                      updated += 1
+                  else:
+                      out.append(line)
+                      kept += 1
+                  pending = None
+              else:
+                  out.append(line)
+
+          result = '\n'.join(out).rstrip() + '\n'
+          count = result.count('#EXTINF')
+          assert count == total, (count, total)
+          assert count >= 200, f'Curated playlist unexpectedly small: {count}'
+          assert 'testlive' not in norm(result), 'Test Live must not be re-added'
+          with open('iptv.m3u', 'w', encoding='utf-8', newline='\n') as f:
+              f.write(result)
+          print(f'channels={count} links_updated={updated} links_kept={kept} test_live_removed={removed_test}')
           PY
-      - name: Commit playlist
+
+      - name: Commit if links changed
         run: |
+          if git diff --quiet -- iptv.m3u; then
+            echo 'No link changes; nothing to commit.'
+            exit 0
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add iptv.m3u
-          git diff --cached --quiet || git commit -m 'Expand iptv.m3u with curated Arabic channels'
+          git commit -m 'Refresh IPTV stream links (preserve curated Arabic names/groups)'
           git push
