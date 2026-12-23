@@ -218,3 +218,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add iptv.m3u
           if git diff --cached --quiet; then echo "No sports changes"; else git commit -m "chore: expand free sports in iptv.m3u" && git push; fi
+
+      - name: Expand free public foreign movies and kids (iptv-org only, preserve weekly)
+        run: python3 movies_kids_expand.py
+
+      - name: Commit movies and kids expansion if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add iptv.m3u
+          if git diff --cached --quiet; then echo "No movies/kids changes"; else git commit -m "chore: expand free public foreign movies and kids channels [skip ci]"; git push; fi
