@@ -2618,3 +2618,85 @@ https://api.alpaca.t62a.com/hls/9110/stream0.m3u8
 https://cityeden.catcast.tv/content/47516/index.m3u8
 #EXTINF:-1 tvg-id="DensFoodChannel.id@SD" tvg-logo="https://picture.dens.tv/wp/img/tvchannels_v1/340x160/1687501416_tvchannels_v1.jpg" group-title="🍳 طبخ",Dens Food Channel
 https://op-flashcon-digdayahd-1.dens.tv/h/h221/02.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة القرآن الكريم من القاهرة
+https://stream.radiojar.com/8s5u5tpdtwzuv
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",راديو 9090
+https://9090streaming.mobtada.com/9090FMEGYPT
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",راديو هيتس 88.2
+https://radiohits882.radioca.st/;
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",راديو التسعينات
+https://eu1.fastcast4u.com/proxy/prontofm?mp=/1
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",BBC عربي
+https://stream.live.vc.bbcmedia.co.uk/bbc_arabic_radio
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",روتانا FM
+http://philae.shoutca.st:8250/stream
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة القرآن الكريم السعودية
+https://stream.radiojar.com/0tpy1h0kxtzuv
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",الخليجية 100.9 دبي
+https://stream.radiojar.com/5wpf9e4erxquv
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة القرآن الكريم الشارقة
+https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة العربي قطر
+https://l3.itworkscdn.net/alarabyradiolive/alarabyradio_audio/icecast.audio
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",هلا FM عمان
+https://listen-halafm.sharp-stream.com/halafmlow.mp3
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",الوصال عمان
+http://uk7.internet-radio.com:8067/;
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",حياة FM الأردن
+https://dc1.serverse.com/proxy/kjxwtpdt/stream
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",مزاج FM الأردن
+https://mazajfm.ice.infomaniak.ch/mazajfm-192.mp3
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",روتانا الأردن
+http://45.63.116.205:8000/stream
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",صوت الغد لبنان
+https://l3.itworkscdn.net/itwaudio/9030/stream
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",هيت راديو المغرب
+https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",أصوات المغرب
+https://broadcast.ice.infomaniak.ch/aswat-high.mp3
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",راديو مارس المغرب
+https://radiomars.ice.infomaniak.ch/radiomars-128.mp3
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",الإذاعة الوطنية التونسية
+http://rtstream.tanitweb.com/nationale
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة الشباب تونس
+http://rtstream.tanitweb.com/jeunes
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",نجوم FM 100.6
+https://stream.zeno.fm/qb1zvsykm98uv
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",ON Sport FM
+https://carina.streamerr.co:2020/stream/OnSportFM
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",Mix FM 87.8 مصر
+https://stream.zeno.fm/na3vpvn10qruv
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة أم كلثوم
+https://stream.zeno.fm/zsgrfxg71s8uv
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",العربية FM
+https://fm.alarabiya.net/fm/myStream/playlist.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",MBC FM
+https://radio-mbcfm.mbc.net/radio-mbcfm_1.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",بانوراما FM
+https://radio-panoramafm.mbc.net/radio-panoramafm_1.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة الرياض
+https://live.kwikmotion.com/sbrksariyadhradiolive/ksariyadhradio/chunks.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة جدة
+https://live.kwikmotion.com/sbrksajeddahradiolive/ksajeddahradio/chunks.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة الكويت العامة
+https://kwtkrdota.cdn.mangomolo.com/k1rdo/k1rdo.stream_aac/chunklist.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة قطر
+https://live.kwikmotion.com/qmcqatarradiolive/qatarradio/playlist.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",الجزيرة صوت
+https://live-hls-audio-web-aja.getaj.net/VOICE-AJA/01.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة القرآن الكريم عمان
+https://partwota.cdn.mgmlcdn.com/quranrdoorg/quranrdo.stream_aac/chunklist.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة لبنان
+https://media2.streambrothers.com:2020/stream/8194
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",أغاني أغاني لبنان
+https://streaming.nrjaudio.fm/ou6pfgxp336f
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",ميدي 1 المغرب
+https://cdn.live.easybroadcast.io/live/83_medi1radio-maghreb_8s9i4bn/playlist.m3u8
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",إذاعة الجزائر القناة الأولى
+https://webradio1.tda.dz:8001/Chaine1_64K.mp3
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",جيل FM الجزائر
+https://webradio1.tda.dz:8001/Jeunesse_64K.mp3
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",موزاييك FM تونس
+https://radio.mosaiquefm.net/mosalive
+#EXTINF:-1 group-title="📻 إذاعات مصرية وعربية",جوهرة FM تونس
+https://streaming2.toutech.net/jawharafm
