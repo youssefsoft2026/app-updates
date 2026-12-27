@@ -1494,10 +1494,6 @@ http://185.9.2.18/chid_352/index.m3u8
 http://edge02.cdn.omxx.net/live/ar/eg/xx/zee_alwan_egypt/index.m3u8
 #EXTINF:-1 tvg-id="MekameleenTV.tr@SD" tvg-logo="https://i.imgur.com/q7iVchl.png" group-title="🇪🇬 مصري",مكملين
 https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8
-#EXTINF:-1 group-title="🇪🇬 مصري",ON Sport
-https://www.youtube.com/channel/UCWLo4r-9_x4GCJCFShNFq0A/live
-#EXTINF:-1 group-title="🇪🇬 مصري",ON Time Sports
-https://www.youtube.com/channel/UCo2TvjBHS1BtyIkeGGTMe6w/live
 #EXTINF:-1 tvg-id="LuaLuaTV.uk@SD" tvg-logo="https://i.imgur.com/Xoeeogw.png" group-title="📰 أخبار",LuaLua TV
 http://edge02.cdn.omxx.net/live/ar/bh/xx/lualua/index.m3u8
 #EXTINF:-1 tvg-id="AlMamlakaTV.jo@SD" tvg-logo="https://i.imgur.com/UeTseMV.png" group-title="📰 أخبار",المملكة الأردنية
@@ -2740,33 +2736,7 @@ https://test02.mdn.ors.at/orf/orfs/qxa/manifest.m3u8
 https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8
 #EXTINF:-1 tvg-id="RedBullTV.at@SD" group-title="رياضة أجنبية",Red Bull TV
 https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8
-#EXTINF:-1 group-title="🇪🇬 مصري",ماسبيرو يوتيوب
-https://www.youtube.com/channel/UCIHhtureK28q9ehzIj3C3Mw/live
-#EXTINF:-1 group-title="🇪🇬 مصري",dmc يوتيوب
-https://www.youtube.com/channel/UCEeFa7t5I0fqpcLGF-36TEw/live
-#EXTINF:-1 group-title="🇪🇬 مصري",dmc Live يوتيوب
-https://www.youtube.com/channel/UClWxVmz6anf2M58vK_LHZJg/live
-#EXTINF:-1 group-title="🇪🇬 مصري",CBC يوتيوب
-https://www.youtube.com/channel/UCB6sc84dcg6VQGB_d89sx2g/live
-#EXTINF:-1 group-title="🇪🇬 مصري",CBC Live يوتيوب
-https://www.youtube.com/channel/UCUHq39HXLyAjjMPIjsNRLpw/live
-#EXTINF:-1 group-title="🇪🇬 مصري",TeN يوتيوب
-https://www.youtube.com/channel/UCIt3SC3X_6DPGsBa-9_KffA/live
-#EXTINF:-1 group-title="🇪🇬 مصري",النهار يوتيوب
-https://www.youtube.com/channel/UCtpL6HyBK-z16GbJguHf3JQ/live
-#EXTINF:-1 group-title="🇪🇬 مصري",صدى البلد يوتيوب
-https://www.youtube.com/channel/UCJWuV-EkLmRrGZ4afwUBenw/live
-#EXTINF:-1 group-title="🇪🇬 مصري",صدى البلد 2 يوتيوب
-https://www.youtube.com/channel/UCCzhGX3S8absoKXKlHVujrw/live
-#EXTINF:-1 group-title="🇪🇬 مصري",الحياة يوتيوب
-https://www.youtube.com/channel/UCv2jgjghmLoYQ2G0uYCZwdA/live
 #EXTINF:-1 group-title="🇪🇬 مصري",القاهرة والناس يوتيوب
 https://www.youtube.com/channel/UCzWdc0aUo0IDk5ysLrt04hw/live
-#EXTINF:-1 group-title="🇪🇬 مصري",القاهرة الإخبارية يوتيوب
-https://www.youtube.com/channel/UCktyejXTxWaKfrgp1Oq7CMQ/live
-#EXTINF:-1 group-title="🇪🇬 مصري",إكسترا نيوز يوتيوب
-https://www.youtube.com/channel/UCGyS7uRX_tmdfAgf-4tsUlg/live
-#EXTINF:-1 group-title="🇪🇬 مصري",الغد يوتيوب
-https://www.youtube.com/channel/UCH4UNKBHSNwstan99YDoCVg/live
 #EXTINF:-1 group-title="🇪🇬 مصري",الأهلي TV يوتيوب
 https://www.youtube.com/channel/UCmeqakSoEdmxEtTnCFSbunw/live
