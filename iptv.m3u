@@ -117,8 +117,6 @@ https://alfat7-q.com:5443/alsona/streams/096709129419176949609301.m3u8
 https://stream.atvsat.com/atvsatlive/smil:atvsatlive.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="HudaTV.eg@SD" tvg-logo="https://i.imgur.com/1UUjU26.png" group-title="🕌 إسلامي",الهدى
 https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8
-#EXTINF:-1 tvg-id="MekameleenTV.tr@SD" tvg-logo="https://i.imgur.com/q7iVchl.png" group-title="عام",Mekameleen TV
-https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="MixHollywood.eg@SD" tvg-logo="https://i.imgur.com/1ENdbZn.png" group-title="🇪🇬 مصري",ميكس هوليوود
 https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8
 #EXTINF:-1 tvg-id="RotanaCinemaEgypt.eg@SD" tvg-logo="https://i.imgur.com/dGlKoLW.png" group-title="🇪🇬 مصري",روتانا سينما مصرية
@@ -1494,6 +1492,8 @@ http://edge02.cdn.omxx.net/live/ar/eg/xx/ten/index.m3u8
 http://185.9.2.18/chid_352/index.m3u8
 #EXTINF:-1 tvg-id="ZeeAlwan.ae@Egypt" tvg-logo="https://i.imgur.com/OLuCox7.png" group-title="🇪🇬 مصري",زي ألوان مصر
 http://edge02.cdn.omxx.net/live/ar/eg/xx/zee_alwan_egypt/index.m3u8
+#EXTINF:-1 tvg-id="MekameleenTV.tr@SD" tvg-logo="https://i.imgur.com/q7iVchl.png" group-title="🇪🇬 مصري",مكملين
+https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="LuaLuaTV.uk@SD" tvg-logo="https://i.imgur.com/Xoeeogw.png" group-title="📰 أخبار",LuaLua TV
 http://edge02.cdn.omxx.net/live/ar/bh/xx/lualua/index.m3u8
 #EXTINF:-1 tvg-id="AlMamlakaTV.jo@SD" tvg-logo="https://i.imgur.com/UeTseMV.png" group-title="📰 أخبار",المملكة الأردنية
