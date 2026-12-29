@@ -12328,3 +12328,37 @@ https://duw35ict5q7th.cloudfront.net/index_3.m3u8
 #EXTINF:-1 tvg-logo="https://t4.ftcdn.net/jpg/03/88/22/21/360_F_388222175_D6PTsMoUyegpPJ63zvkecPsZAttc95mD.jpg" group-title="أخبار أجنبية",Zoom News (720p)
 #EXTVLCOPT:http-referrer=https://zoomnews.info/
 https://live.zoomnews.info/live/Zoom_playlist.m3u8
+#EXTINF:-1 group-title="🌍 عام عربي",السورية
+https://c78b2b245115439fa65004296fd1d93d.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/bitmovin-prod-live-apps/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8
+#EXTINF:-1 group-title="رياضة أجنبية",FIFA+
+https://c78b2b245115439fa65004296fd1d93d.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/bitmovin-prod-live-apps/live/bitmovin-fifa-plus/cbf387ad92f13b24a3be8a5c99e77835/index.m3u8
+#EXTINF:-1 group-title="عام",شاهد الكبير
+https://shd-amg-fast.edgenextcdn.net/tx013/playlist.m3u8
+#EXTINF:-1 group-title="عام",شاهد المسرح
+https://shd-amg-fast.edgenextcdn.net/tx009/playlist.m3u8
+#EXTINF:-1 group-title="عام",شاهد عروس بيروت
+https://shd-amg-fast.edgenextcdn.net/tx024/playlist.m3u8
+#EXTINF:-1 group-title="عام",شاهد ناصر القصبي
+https://shd-amg-fast.edgenextcdn.net/tx017/playlist.m3u8
+#EXTINF:-1 group-title="عام",شاهد طاش
+https://shd-amg-fast.edgenextcdn.net/tx015/playlist.m3u8
+#EXTINF:-1 group-title="عام",Shahid Laba
+https://shd-amg-fast.edgenextcdn.net/tx014/playlist.m3u8
+#EXTINF:-1 group-title="🇮🇶 عراقي",العراقية السريانية
+https://imn-live.esite-lab.com/hls/iraqia-syriac.m3u8
+#EXTINF:-1 group-title="🇪🇬 مصري",أون سبورت
+https://fastly.live.brightcove.com/6386030131112/us-east-1/6416013238001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWN3Ymx1LmVncmVzcy5zenkzeHgiLCJhY2NvdW50X2lkIjoiNjQxNjAxMzIzODAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE2MDEzMjM4MDAxIl0sImp0aSI6IjYzODYwMzAxMzExMTIifQ.aZa3dfTqySgbsPGs64c0_JTfvR1mKUmvdlDJ1WTeDgo/playlist-hls.m3u8
+#EXTINF:-1 group-title="🇪🇬 مصري",أون سبورت 2
+https://fastly.live.brightcove.com/6386122937112/us-east-1/6416013238001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoieWN3Ymx1LmVncmVzcy5zenkzeHgiLCJhY2NvdW50X2lkIjoiNjQxNjAxMzIzODAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE2MDEzMjM4MDAxIl0sImp0aSI6IjYzODYxMjI5MzcxMTIifQ.HPPHHVyUxLnEyCqaO6AP7j1iCOBrMGE-zTe-7mV1-24/playlist-hls.m3u8
+#EXTINF:-1 group-title="رياضة أجنبية",Tennis Channel
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlintl-lggb/playlist.m3u8
+#EXTINF:-1 group-title="رياضة أجنبية",beIN en Español
+https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8
+#EXTINF:-1 group-title="رياضة أجنبية",Canal Motor
+http://digicom.hls.iptvdc.com/canalmotor/index.m3u8
+#EXTINF:-1 group-title="🎵 موسيقى أجنبية",51 Radio TV
+http://wms.shared.streamshow.it/canale51/canale51/playlist.m3u8
+#EXTINF:-1 group-title="🌍 عام عربي",الخليج
+https://mn-nl.mncdn.com/khalij/khalij/playlist.m3u8
+#EXTINF:-1 group-title="أخبار",الشرق بلومبرغ
+https://svs.itworkscdn.net/bloomberarlive/bloomberg.smil/playlist_dvr.m3u8
