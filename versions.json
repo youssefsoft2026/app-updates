@@ -19,12 +19,12 @@
   },
   "cocktail": {
     "name": "كوكتيل",
-    "versionCode": 63,
-    "versionName": "63.0",
+    "versionCode": 79,
+    "versionName": "2027/1",
     "critical": true,
     "url": "https://drive.google.com/uc?export=download&id=1_yKBqDl4tXLvwdDBEli3Co31X7zyR1xT",
     "apkUrl": "https://drive.google.com/uc?export=download&id=1_yKBqDl4tXLvwdDBEli3Co31X7zyR1xT",
-    "changelog": "قنوات وإذاعات وترجمة أظبط واستيراد نماذج"
+    "changelog": "تطبيق رسيفرات GX: ريموت وتحكم كامل في الرسيفر من الموبايل، قنوات الرسيفر بأسماء عربية سليمة ومشاهدتها على الموبايل، قنوات وإذاعات مباشرة من بلاد كتير، وترجمة صوتية فورية للقنوات الأجنبية بالعربي"
   },
   "birds": {
     "name": "تعليم الطيور نغمات",
@@ -91,12 +91,12 @@
   },
   "islamic": {
     "name": "موسوعة إسلامية",
-    "versionCode": 11,
-    "versionName": "1.10",
+    "versionCode": 13,
+    "versionName": "2027/1",
     "critical": true,
     "url": "https://drive.google.com/uc?export=download&id=1Vat1JFitl9_TSULa5AuirJIMZeVoN20l",
     "apkUrl": "https://drive.google.com/uc?export=download&id=1Vat1JFitl9_TSULa5AuirJIMZeVoN20l",
-    "changelog": "الشكل الزجاجي الجديد وتحسينات في الشكل وسهولة الاستخدام"
+    "changelog": "الموسم الثاني وصل: 100 سؤال إسلامي جديد بمصادره في القرآن الكريم والسنة والسيرة النبوية والفقه، مع تحديات وجوائز، والموسم الأول لسه موجود تلعب فيه زي ما هو"
   },
   "masroofi": {
     "name": "مصروفي",
@@ -217,39 +217,39 @@
   },
   "receiver": {
     "name": "YoussefSoft Remote",
-    "versionCode": 32,
-    "versionName": "32.0",
+    "versionCode": 81,
+    "versionName": "2027/1",
     "critical": true,
     "url": "https://drive.google.com/uc?export=download&id=1Ropya5y6UlYUhDq5-Uzhbj2ci_n7aOhe",
     "apkUrl": "https://drive.google.com/uc?export=download&id=1Ropya5y6UlYUhDq5-Uzhbj2ci_n7aOhe",
-    "changelog": "قنوات وإذاعات وترجمة أظبط واستيراد نماذج"
+    "changelog": "ريموت شامل لرسيفرات GX وSunplus: تحكم كامل في الرسيفر، قنواته بأسماء عربية سليمة ومشاهدتها على الموبايل، مكتبة أفلام ومسلسلات عربي وأجنبي وإسلاميات بتتحدث أونلاين، قنوات وإذاعات مباشرة من بلاد كتير، وترجمة صوتية فورية للقنوات الأجنبية بالعربي"
   },
   "sunplus": {
     "name": "صن بلس يوسف سوفت",
-    "versionCode": 47,
-    "versionName": "47.0",
+    "versionCode": 63,
+    "versionName": "2027/1",
     "critical": true,
     "url": "https://drive.google.com/uc?export=download&id=1AFaHaTeOng0AMsnDKHVOA1jKCuJUJJnt",
     "apkUrl": "https://drive.google.com/uc?export=download&id=1AFaHaTeOng0AMsnDKHVOA1jKCuJUJJnt",
-    "changelog": "قنوات وإذاعات وترجمة أظبط واستيراد نماذج"
+    "changelog": "تطبيق رسيفرات Sunplus: ريموت وتحكم كامل في الرسيفر من الموبايل، قنوات الرسيفر بأسماء عربية سليمة ومشاهدتها على الموبايل، قنوات وإذاعات مباشرة من بلاد كتير، وترجمة صوتية فورية للقنوات الأجنبية بالعربي"
   },
   "voicetranslator": {
     "name": "مترجم القنوات الصوتي",
-    "versionCode": 9,
-    "versionName": "9.0",
+    "versionCode": 15,
+    "versionName": "2027/1",
     "critical": true,
     "url": "https://drive.google.com/uc?export=download&id=157OVqiV4HvDIKOYoy6r2L4jUBHW_H-vw",
     "apkUrl": "https://drive.google.com/uc?export=download&id=157OVqiV4HvDIKOYoy6r2L4jUBHW_H-vw",
-    "changelog": "يسمع القناة الأجنبية وينطق الترجمة عربي"
+    "changelog": "يسمع صوت القناة الأجنبية من التلفاز ويترجمه وينطقه بالعربي لحظة بلحظة بلغات كتير، عشان تتابع أي قناة أو فيلم أجنبي وانت فاهم كل كلمة"
   },
   "remoteonly": {
     "name": "ريموت يوسف سوفت",
-    "versionCode": 4,
-    "versionName": "4.0",
+    "versionCode": 7,
+    "versionName": "2027/1",
     "critical": true,
     "url": "https://drive.google.com/uc?export=download&id=1FMK_Bv4NI3dl-qIODkG-t7uK7oZcGhdV",
     "apkUrl": "https://drive.google.com/uc?export=download&id=1FMK_Bv4NI3dl-qIODkG-t7uK7oZcGhdV",
-    "changelog": "ريموت GX وSunplus يتصل تلقائيًا"
+    "changelog": "ريموت موبايل لرسيفرات GX وSunplus يتصل بالرسيفر تلقائيًا أول ما تفتحه، وكل نوع ريسيفر بشكله الأصلي، وتحكم كامل في القنوات والصوت من مكانك من غير ما تقوم"
   },
   "montage": {
     "name": "مونتاج يوسف سوفت",
