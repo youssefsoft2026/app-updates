@@ -118,12 +118,12 @@
   },
   "rasaely": {
     "name": "اسمع الرسائل",
-    "versionCode": 12,
-    "versionName": "2.1",
+    "versionCode": 14,
+    "versionName": "2027/1",
     "critical": true,
     "url": "https://drive.google.com/uc?export=download&id=1WnwnViLSFN9k-ypr-1Pr-hy2cJavyuxv",
     "apkUrl": "https://drive.google.com/uc?export=download&id=1WnwnViLSFN9k-ypr-1Pr-hy2cJavyuxv",
-    "changelog": "الشكل الزجاجي الجديد وتحسينات في الشكل وسهولة الاستخدام"
+    "changelog": "اسمع الرسائل بيقرا رسائلك بصوت واضح للي مش بيعرف يقرا، وبيحفظ الرسايل اللي اتقرت عشان تسمعها تاني في أي وقت. الجديد في إصدار 2027/1: تقدر تمسح الرسائل اللي مش عايزها من جوه التطبيق بزرار حذف كبير وتأكيد منطوق، عشان مفيش رسالة تتمسح بالغلط. التطبيق مجاني وبدون إعلانات، ورسائلك على موبايلك بس."
   },
   "salah": {
     "name": "صلاتي",
