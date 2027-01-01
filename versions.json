@@ -277,5 +277,14 @@
     "url": "https://drive.google.com/uc?export=download&id=17T9qyD3zB4c48d00mbJK8con6Qin6n10",
     "apkUrl": "https://drive.google.com/uc?export=download&id=17T9qyD3zB4c48d00mbJK8con6Qin6n10",
     "changelog": "لعبة منصات مصرية ١٠٠ مرحلة في ٥ مواسم وزعماء وزي البطل"
+  },
+  "videoplayer": {
+    "name": "مشغل فيديو يوسف سوفت",
+    "versionCode": 6,
+    "versionName": "6",
+    "critical": true,
+    "url": "https://drive.google.com/uc?export=download&id=1imh9Jy2k5dlCfxeHNq0XU2Q4zj-xRJKw",
+    "apkUrl": "https://drive.google.com/uc?export=download&id=1imh9Jy2k5dlCfxeHNq0XU2Q4zj-xRJKw",
+    "changelog": "مشغل فيديوهات وصور خفيف ومن غير إعلانات"
   }
 }
