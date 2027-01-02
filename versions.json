@@ -127,12 +127,12 @@
   },
   "salah": {
     "name": "صلاتي",
-    "versionCode": 18,
-    "versionName": "2.7",
+    "versionCode": 24,
+    "versionName": "3.3",
     "critical": true,
     "url": "https://drive.google.com/uc?export=download&id=1RwXQpHB5GKuYQ-jKefaSNZBJq5n1FyjU",
     "apkUrl": "https://drive.google.com/uc?export=download&id=1RwXQpHB5GKuYQ-jKefaSNZBJq5n1FyjU",
-    "changelog": "الشكل الزجاجي الجديد وتحسينات في الشكل وسهولة الاستخدام"
+    "changelog": "صلاتي بقى فيه اتجاه القبلة ببوصلة مضيئة ومعايرة، والمصحف كامل بصفحات زي المكتوب مع بحث وعلامة، وختمة قرآن بخطط وتذكير تختار ساعته، وتذكير صيام الاتنين والخميس والأيام البيض بالسحور والإفطار، وضبط مواقيت الصلاة بالدقائق زيادة أو نقصان حسب مدينتك، وتذكير عشوائي مسموع بتوحيد الله بصوت رجل طبيعي بعدد مرات تختاره في اليوم. التطبيق مجاني لوجه الله وبدون إعلانات"
   },
   "shabakaty": {
     "name": "شبكتي",
